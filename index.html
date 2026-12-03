@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Luminary Grand Resort & Spa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            50: '#fbf7ee',
+                            100: '#f5edd7',
+                            200: '#ebd9ae',
+                            300: '#dfbe7e',
+                            400: '#d4a354',
+                            500: '#c28c38',
+                            600: '#a36f2b',
+                            700: '#825424',
+                            800: '#6b4322',
+                            900: '#58371f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-stone-50 text-stone-800 font-sans antialiased selection:bg-gold-200 selection:text-gold-900" x-data="{ mobileMenuOpen: false, bookingModal: false, selectedRoom: '' }">
+
+    <!-- Header / Navbar -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-stone-900/80 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="#" class="flex flex-col">
+                <span class="font-serif text-2xl tracking-[0.2em] font-medium text-gold-300">THE LUMINARY</span>
+                <span class="text-[0.65rem] tracking-[0.4em] uppercase text-stone-400 font-sans">Grand Resort & Spa</span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-10 text-sm tracking-widest uppercase font-medium">
+                <a href="#about" class="hover:text-gold-300 transition">About</a>
+                <a href="#rooms" class="hover:text-gold-300 transition">Suites</a>
+                <a href="#amenities" class="hover:text-gold-300 transition">Amenities</a>
+                <a href="#dining" class="hover:text-gold-300 transition">Dining</a>
+                <a href="#experiences" class="hover:text-gold-300 transition">Experiences</a>
+            </nav>
+
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="tel:+18005550199" class="text-xs tracking-widest text-stone-300 hover:text-white transition">+1 (800) 555-0199</a>
+                <button @click="bookingModal = true" class="bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold px-6 py-3 text-xs tracking-widest uppercase transition duration-300 shadow-lg shadow-gold-500/20">
+                    Book Your Stay
+                </button>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button @click="mobileMenuOpen = !mobileMenuOpen" class="md:hidden text-stone-200 focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    <path x-show="mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div x-show="mobileMenuOpen" class="md:hidden bg-stone-900 border-b border-stone-800 px-6 py-6 space-y-4">
+            <a href="#about" @click="mobileMenuOpen = false" class="block text-sm tracking-widest uppercase hover:text-gold-300">About</a>
+            <a href="#rooms" @click="mobileMenuOpen = false" class="block text-sm tracking-widest uppercase hover:text-gold-300">Suites</a>
+            <a href="#amenities" @click="mobileMenuOpen = false" class="block text-sm tracking-widest uppercase hover:text-gold-300">Amenities</a>
+            <a href="#dining" @click="mobileMenuOpen = false" class="block text-sm tracking-widest uppercase hover:text-gold-300">Dining</a>
+            <a href="#experiences" @click="mobileMenuOpen = false" class="block text-sm tracking-widest uppercase hover:text-gold-300">Experiences</a>
+            <div class="pt-4 border-t border-stone-800 flex flex-col space-y-3">
+                <a href="tel:+18005550199" class="text-xs tracking-widest text-stone-300">+1 (800) 555-0199</a>
+                <button @click="bookingModal = true; mobileMenuOpen = false" class="w-full bg-gold-500 text-stone-950 font-semibold py-3 text-xs tracking-widest uppercase">
+                    Book Your Stay
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center text-center px-6 overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&q=80&w=2000" alt="Luxury Hotel Resort" class="w-full h-full object-cover scale-105 animate-pulse duration-1000">
+            <div class="absolute inset-0 bg-gradient-to-b from-stone-950/60 via-stone-950/40 to-stone-950/80"></div>
+        </div>
+
+        <div class="relative z-10 max-w-4xl mx-auto mt-16 text-white">
+            <span class="inline-block text-gold-300 tracking-[0.3em] uppercase text-xs font-medium mb-4 px-4 py-1.5 border border-gold-300/30 bg-stone-950/40 backdrop-blur-sm">
+                Five-Star Coastal Sanctuary
+            </span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-normal tracking-tight mb-6 leading-tight">
+                Where Timeless Elegance Meets the Sea
+            </h1>
+            <p class="font-light text-stone-300 text-lg md:text-xl max-w-2xl mx-auto mb-10 tracking-wide">
+                Immerse yourself in unrivaled luxury, breathtaking ocean vistas, and intuitive bespoke service along the pristine coastline.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button @click="bookingModal = true" class="w-full sm:w-auto bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold px-8 py-4 text-xs tracking-[0.2em] uppercase transition duration-300 shadow-xl">
+                    Reserve Your Escape
+                </button>
+                <a href="#rooms" class="w-full sm:w-auto border border-white/30 hover:border-white text-white px-8 py-4 text-xs tracking-[0.2em] uppercase transition duration-300 backdrop-blur-sm">
+                    Explore Suites
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 hidden md:flex flex-col items-center text-white/60">
+            <span class="text-[0.65rem] tracking-[0.3em] uppercase mb-2">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-white/60 to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Quick Booking Bar -->
+    <section class="relative z-20 max-w-6xl mx-auto px-6 -mt-16 hidden lg:block">
+        <div class="bg-stone-900 text-white p-8 shadow-2xl border border-gold-500/20 grid grid-cols-5 gap-6 items-end">
+            <div>
+                <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Check-In Date</label>
+                <input type="date" class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+            </div>
+            <div>
+                <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Check-Out Date</label>
+                <input type="date" class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+            </div>
+            <div>
+                <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Guests</label>
+                <select class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    <option>1 Adult</option>
+                    <option selected>2 Adults</option>
+                    <option>2 Adults, 1 Child</option>
+                    <option>Family (3+ Guests)</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Suite Preference</label>
+                <select class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    <option>Deluxe Ocean Suite</option>
+                    <option>Penthouse Horizon Suite</option>
+                    <option>Garden Villa Sanctuary</option>
+                </select>
+            </div>
+            <div>
+                <button @click="bookingModal = true" class="w-full bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold py-3 px-4 text-xs tracking-[0.2em] uppercase transition duration-300">
+                    Check Availability
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <span class="text-gold-600 tracking-[0.3em] uppercase text-xs font-semibold">The Luminary Experience</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-normal leading-tight">
+                    An Island Sanctuary Crafted for the Discerning Traveler
+                </h2>
+                <p class="text-stone-600 leading-relaxed font-light text-base">
+                    Perched atop dramatic ocean cliffs overlooking turquoise waters, The Luminary Grand Resort & Spa marries modern architectural mastery with timeless coastal serenity. Every detail has been meticulously curated to offer absolute privacy, transcendent comfort, and effortless elegance.
+                </p>
+                <div class="grid grid-cols-3 gap-6 pt-4 border-t border-stone-200">
+                    <div>
+                        <span class="block font-serif text-3xl md:text-4xl text-gold-600 font-medium mb-1">120</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">Luxury Suites</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl md:text-4xl text-gold-600 font-medium mb-1">3</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">Michelin Chefs</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl md:text-4xl text-gold-600 font-medium mb-1">5★</span>
+                        <span class="text-xs uppercase tracking-widest text-stone-500">Forbes Rating</span>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+                <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&q=80&w=800" alt="Hotel Interior" class="w-full h-80 object-cover shadow-lg">
+                <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&q=80&w=800" alt="Resort Pool" class="w-full h-80 object-cover shadow-lg mt-12">
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms & Suites Section -->
+    <section id="rooms" class="bg-stone-900 text-white py-28 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+                <span class="text-gold-300 tracking-[0.3em] uppercase text-xs font-semibold">Accommodations</span>
+                <h2 class="font-serif text-4xl md:text-5xl">Suites & Villas</h2>
+                <p class="text-stone-400 font-light text-sm">
+                    Expansive sanctuaries featuring floor-to-ceiling glass, private infinity plunge pools, and uninterrupted panoramic sea views.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Room 1 -->
+                <div class="bg-stone-800 group overflow-hidden border border-stone-700/50 flex flex-col justify-between">
+                    <div>
+                        <div class="overflow-hidden h-72">
+                            <img src="https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&q=80&w=1000" alt="Deluxe Ocean Suite" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs tracking-widest text-gold-300 uppercase">650 sq.ft / Ocean View</span>
+                                <span class="font-serif text-xl">$850 <span class="text-xs text-stone-400 font-sans">/ night</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl">Deluxe Ocean Suite</h3>
+                            <p class="text-stone-400 text-sm font-light leading-relaxed">
+                                Elegant King bedroom opening onto a private teak balcony with endless Pacific views and marble rain shower.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-stone-700/50 flex justify-between items-center">
+                        <span class="text-xs text-stone-400 tracking-wider">Up to 3 Guests</span>
+                        <button @click="selectedRoom = 'Deluxe Ocean Suite'; bookingModal = true" class="text-xs tracking-widest uppercase text-gold-300 hover:text-white font-semibold transition">
+                            Reserve Suite &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 2 -->
+                <div class="bg-stone-800 group overflow-hidden border border-stone-700/50 flex flex-col justify-between">
+                    <div>
+                        <div class="overflow-hidden h-72">
+                            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&q=80&w=1000" alt="Penthouse Horizon Suite" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs tracking-widest text-gold-300 uppercase">1,400 sq.ft / Top Floor</span>
+                                <span class="font-serif text-xl">$1,650 <span class="text-xs text-stone-400 font-sans">/ night</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl">Penthouse Horizon Suite</h3>
+                            <p class="text-stone-400 text-sm font-light leading-relaxed">
+                                Bi-level penthouse featuring wrap-around terrace, private heated jacuzzi, personal butler service, and fireplace lounge.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-stone-700/50 flex justify-between items-center">
+                        <span class="text-xs text-stone-400 tracking-wider">Up to 4 Guests</span>
+                        <button @click="selectedRoom = 'Penthouse Horizon Suite'; bookingModal = true" class="text-xs tracking-widest uppercase text-gold-300 hover:text-white font-semibold transition">
+                            Reserve Suite &rarr;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Room 3 -->
+                <div class="bg-stone-800 group overflow-hidden border border-stone-700/50 flex flex-col justify-between">
+                    <div>
+                        <div class="overflow-hidden h-72">
+                            <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=1000" alt="Garden Villa Sanctuary" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                        </div>
+                        <div class="p-8 space-y-4">
+                            <div class="flex justify-between items-baseline">
+                                <span class="text-xs tracking-widest text-gold-300 uppercase">2,200 sq.ft / Private Pool</span>
+                                <span class="font-serif text-xl">$2,400 <span class="text-xs text-stone-400 font-sans">/ night</span></span>
+                            </div>
+                            <h3 class="font-serif text-2xl">Garden Villa Sanctuary</h3>
+                            <p class="text-stone-400 text-sm font-light leading-relaxed">
+                                Secluded tropical retreat with private courtyard, plunge pool, outdoor rain shower, and dedicated 24-hour concierge.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-stone-700/50 flex justify-between items-center">
+                        <span class="text-xs text-stone-400 tracking-wider">Up to 6 Guests</span>
+                        <button @click="selectedRoom = 'Garden Villa Sanctuary'; bookingModal = true" class="text-xs tracking-widest uppercase text-gold-300 hover:text-white font-semibold transition">
+                            Reserve Suite &rarr;
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+            <span class="text-gold-600 tracking-[0.3em] uppercase text-xs font-semibold">World-Class Facilities</span>
+            <h2 class="font-serif text-4xl md:text-5xl">Curated Indulgences</h2>
+            <p class="text-stone-600 font-light text-sm">
+                Designed to elevate your senses and restore your well-being through restorative treatments, culinary artistry, and leisure.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="p-8 bg-white border border-stone-200/80 shadow-sm space-y-4 group hover:border-gold-500 transition duration-300">
+                <span class="text-gold-600 font-serif text-3xl">01</span>
+                <h3 class="font-serif text-xl font-medium">Infinity Cliff Pool</h3>
+                <p class="text-stone-600 text-sm font-light leading-relaxed">
+                    Suspended 200 feet above the crashing waves with private cabanas and poolside mixology service.
+                </p>
+            </div>
+            <div class="p-8 bg-white border border-stone-200/80 shadow-sm space-y-4 group hover:border-gold-500 transition duration-300">
+                <span class="text-gold-600 font-serif text-3xl">02</span>
+                <h3 class="font-serif text-xl font-medium">Aura Spa & Wellness</h3>
+                <p class="text-stone-600 text-sm font-light leading-relaxed">
+                    Holistic treatments, hydrotherapy circuits, and personalized yoga sessions in tranquil bamboo pavilions.
+                </p>
+            </div>
+            <div class="p-8 bg-white border border-stone-200/80 shadow-sm space-y-4 group hover:border-gold-500 transition duration-300">
+                <span class="text-gold-600 font-serif text-3xl">03</span>
+                <h3 class="font-serif text-xl font-medium">Michelin Dining</h3>
+                <p class="text-stone-600 text-sm font-light leading-relaxed">
+                    Coastal gastronomy curated by world-renowned chefs celebrating local seafood and organic estate produce.
+                </p>
+            </div>
+            <div class="p-8 bg-white border border-stone-200/80 shadow-sm space-y-4 group hover:border-gold-500 transition duration-300">
+                <span class="text-gold-600 font-serif text-3xl">04</span>
+                <h3 class="font-serif text-xl font-medium">Private Yacht Charter</h3>
+                <p class="text-stone-600 text-sm font-light leading-relaxed">
+                    Explore hidden coves, secluded coral reefs, and sunset cruises aboard our 50ft luxury catamaran.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="bg-stone-100 py-28 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="order-2 lg:order-1">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&q=80&w=1000" alt="Gourmet Dining" class="w-full h-[500px] object-cover shadow-2xl">
+            </div>
+            <div class="order-1 lg:order-2 space-y-8">
+                <span class="text-gold-600 tracking-[0.3em] uppercase text-xs font-semibold">Culinary Mastery</span>
+                <h2 class="font-serif text-4xl md:text-5xl">The Horizon Restaurant & Lounge</h2>
+                <p class="text-stone-600 leading-relaxed font-light text-base">
+                    Indulge in transcendent culinary journeys overlooking the sparkling horizon. Executive Chef Antoine Laurent blends classical French techniques with vibrant coastal flavors, paired with an award-winning cellar of over 1,200 rare vintages.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-2 h-2 rounded-full bg-gold-500"></div>
+                        <span class="text-sm font-medium tracking-wide">Breakfast: 7:00 AM – 11:00 AM (Complimentary for Suite Guests)</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="w-2 h-2 rounded-full bg-gold-500"></div>
+                        <span class="text-sm font-medium tracking-wide">Dinner: 6:00 PM – 11:00 PM (Reservations Required)</span>
+                    </div>
+                </div>
+                <div>
+                    <button @click="bookingModal = true" class="bg-stone-900 hover:bg-stone-800 text-white px-8 py-4 text-xs tracking-[0.2em] uppercase transition duration-300">
+                        Reserve a Table
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiences Section -->
+    <section id="experiences" class="py-28 px-6 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-20 space-y-4">
+            <span class="text-gold-600 tracking-[0.3em] uppercase text-xs font-semibold">Bespoke Adventures</span>
+            <h2 class="font-serif text-4xl md:text-5xl">Tailored Experiences</h2>
+            <p class="text-stone-600 font-light text-sm">
+                From private helicopter tours over volcanic peaks to twilight beachfront dining under the stars.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="relative h-96 group overflow-hidden shadow-lg">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&q=80&w=800" alt="Diving Experience" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent flex flex-col justify-end p-8 text-white">
+                    <span class="text-xs tracking-widest text-gold-300 uppercase mb-2">Marine Exploration</span>
+                    <h3 class="font-serif text-2xl">Private Reef Diving</h3>
+                </div>
+            </div>
+            <div class="relative h-96 group overflow-hidden shadow-lg">
+                <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&q=80&w=800" alt="Wine Tasting" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent flex flex-col justify-end p-8 text-white">
+                    <span class="text-xs tracking-widest text-gold-300 uppercase mb-2">Cellar Masterclass</span>
+                    <h3 class="font-serif text-2xl">Sommelier Tasting</h3>
+                </div>
+            </div>
+            <div class="relative h-96 group overflow-hidden shadow-lg">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=800" alt="Beach Dinner" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/20 to-transparent flex flex-col justify-end p-8 text-white">
+                    <span class="text-xs tracking-widest text-gold-300 uppercase mb-2">Romantic Evening</span>
+                    <h3 class="font-serif text-2xl">Private Beach Banquet</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-20 px-6 border-t border-stone-900">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="space-y-4">
+                <span class="font-serif text-2xl tracking-[0.2em] font-medium text-gold-300 block">THE LUMINARY</span>
+                <p class="text-xs tracking-widest uppercase text-stone-500">Grand Resort & Spa</p>
+                <p class="text-sm font-light text-stone-400 leading-relaxed pt-2">
+                    A secluded world of uncompromising luxury along the crystal coastline.
+                </p>
+            </div>
+            <div>
+                <h4 class="text-white text-xs tracking-[0.2em] uppercase font-semibold mb-6">Navigation</h4>
+                <ul class="space-y-3 text-sm font-light">
+                    <li><a href="#about" class="hover:text-gold-300 transition">About the Resort</a></li>
+                    <li><a href="#rooms" class="hover:text-gold-300 transition">Suites & Villas</a></li>
+                    <li><a href="#amenities" class="hover:text-gold-300 transition">Amenities & Spa</a></li>
+                    <li><a href="#dining" class="hover:text-gold-300 transition">Michelin Dining</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-xs tracking-[0.2em] uppercase font-semibold mb-6">Contact</h4>
+                <ul class="space-y-3 text-sm font-light">
+                    <li>1000 Luminary Drive, Coastal Cliffs</li>
+                    <li>Reservations: +1 (800) 555-0199</li>
+                    <li>Concierge: stay@luminaryresort.com</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-xs tracking-[0.2em] uppercase font-semibold mb-6">Newsletter</h4>
+                <p class="text-sm font-light text-stone-400 mb-4">Subscribe for exclusive seasonal offers and private invitations.</p>
+                <form @submit.prevent="alert('Thank you for subscribing to The Luminary.')" class="flex flex-col space-y-3">
+                    <input type="email" placeholder="Enter your email" required class="bg-stone-900 border border-stone-800 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    <button type="submit" class="bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold py-3 text-xs tracking-[0.2em] uppercase transition">
+                        Subscribe
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-8 border-t border-stone-900 flex flex-col sm:flex-row justify-between items-center text-xs font-light text-stone-500">
+            <p>&copy; 2026 The Luminary Grand Resort & Spa. All rights reserved.</p>
+            <div class="flex space-x-6 mt-4 sm:mt-0">
+                <a href="#" class="hover:text-stone-300 transition">Privacy Policy</a>
+                <a href="#" class="hover:text-stone-300 transition">Terms of Service</a>
+                <a href="#" class="hover:text-stone-300 transition">Cookie Preferences</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Booking Modal -->
+    <div x-show="bookingModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/80 backdrop-blur-sm" x-cloak>
+        <div @click.away="bookingModal = false" class="bg-stone-900 text-white max-w-xl w-full p-8 md:p-12 relative border border-gold-500/30 shadow-2xl">
+            <button @click="bookingModal = false" class="absolute top-6 right-6 text-stone-400 hover:text-white text-xl">&times;</button>
+            <div class="mb-8">
+                <span class="text-gold-300 tracking-[0.3em] uppercase text-xs font-semibold">Secure Reservation</span>
+                <h3 class="font-serif text-3xl mt-2">Book Your Stay at The Luminary</h3>
+            </div>
+            <form @submit.prevent="alert('Reservation request submitted successfully! Our concierge will contact you within 24 hours.'); bookingModal = false;" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Full Name</label>
+                        <input type="text" required placeholder="Eleanor Vance" class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Email Address</label>
+                        <input type="email" required placeholder="eleanor@example.com" class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Check-In</label>
+                        <input type="date" required class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    </div>
+                    <div>
+                        <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Check-Out</label>
+                        <input type="date" required class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[0.65rem] tracking-[0.2em] uppercase text-gold-300 mb-2">Suite Selection</label>
+                    <select x-model="selectedRoom" class="w-full bg-stone-800 border border-stone-700 px-4 py-3 text-sm text-stone-200 focus:outline-none focus:border-gold-500">
+                        <option value="Deluxe Ocean Suite">Deluxe Ocean Suite ($850/night)</option>
+                        <option value="Penthouse Horizon Suite">Penthouse Horizon Suite ($1,650/night)</option>
+                        <option value="Garden Villa Sanctuary">Garden Villa Sanctuary ($2,400/night)</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-gold-500 hover:bg-gold-600 text-stone-950 font-semibold py-4 text-xs tracking-[0.2em] uppercase transition duration-300 shadow-lg">
+                    Confirm Reservation Request
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
